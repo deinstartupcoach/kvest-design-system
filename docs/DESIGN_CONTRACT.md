@@ -188,3 +188,31 @@
 | M05 | Pipeline | `KvestStageStepper` | `36×36px` Solid `#00D492` `< >` Arrows + Stage Label/Count + Dot Indicators + `snap-x snap-mandatory` (`w-[calc(100vw-2rem)]`) |
 | M06 | Mail | Mobile 1-Row Icon Toolbar | `36×36px` Icon-Only Actions (`Archive`, `Trash2`, `Snooze`), `p-2.5` Edge-to-Edge Sand, Chat Composer w/ `+` Sheet & Mic |
 | M07 | Modals | Mobile Full-Height Dialogs | `w-[calc(100vw-1rem)]`, `100dvh`, `touch-pan-y`, Stacked `Focus/Tags` & Notes, Quick-Action `Termin` |
+
+
+---
+
+## 8. Complete Icon System (`Lucide Line · 2.2px`)
+
+- **Total Unique Lucide Icons in App:** `173`
+- **Reserved Icons (Locked in Customer Picker):** `sparkles` (AI/Magic only), `star` (Ext./Int. Ratings only)
+
+### 8.1 System Icon Matrix (72 Core Icons)
+
+| Group | Icons (`lucide:<id>`) |
+|---|---|
+| Navigation | `users` · `square-kanban` · `inbox` · `workflow` · `mail` · `check-square` · `calendar` · `activity` · `settings` · `shield-check` · `menu` · `log-out` |
+| Toolbar & Sort | `search` · `filter` · `clock` · `zap` · `layers` · `calendar-clock` · `dices` · `brush-cleaning` · `list` · `layout-grid` · `refresh-cw` · `plus` |
+| Actions & Stream | `send` · `reply` · `reply-all` · `forward` · `archive` · `trash-2` · `pencil` · `save` · `check` · `x` · `alarm-clock` · `redo-dot` |
+| Contacts & CTAs | `building-2` · `map-pin` · `phone` · `linkedin` · `globe` · `external-link` · `sticky-note` · `user-plus` · `tag` · `tags` · `arrow-left` · `arrow-right` |
+| Editor, Voice & Files | `mic` · `mic-off` · `play` · `pause` · `square` · `paperclip` · `upload` · `download` · `file-text` · `bold` · `italic` · `link-2` |
+| Status, Admin & Auth | `loader-2` · `circle-check` · `triangle-alert` · `circle-alert` · `info` · `lock` · `unlock` · `eye` · `eye-off` · `log-in` · `sliders-horizontal` · `chevron-down` |
+
+### 8.2 Customer Icon Picker (`OPENMOJI_CATALOG` — 47 Icons)
+
+| Category | Count | Icons (`lucide:<id>`) |
+|---|---|---|
+| `pipeline` | 8 | `hourglass` · `dices` · `target` · `send` · `rocket` · `flag` · `check-circle-2` · `x-circle` |
+| `deals` | 10 | `phone` · `calendar` · `mail` · `message-square` · `bar-chart-3` · `file-text` · `scroll-text` · `search` · `pen-line` · `coins` |
+| `energy` | 10 | `flame` · `biceps-flexed` · `sprout` · `thumbs-down` · `ice-cream-cone` · `bike` · `dumbbell` · `zap` · `lightbulb` · `star` |
+| `contacts` | 19 | `handshake` · `feather` · `user` · `users` · `briefcase` · `building-2` · `landmark` · `home` · `award` · `crown` · `tag` · `heart` · `shield-check` · `globe` · `compass` · `graduation-cap` · `bot` · `palette` · `ticket` |

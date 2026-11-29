@@ -58,3 +58,12 @@ export {
 } from "./components/mobile";
 
 export { cn } from "./utils";
+
+export {
+  KVEST_RESERVED_ICONS,
+  KVEST_SYSTEM_ICONS,
+  KVEST_PICKER_ICONS,
+  KVEST_APP_ICON_COUNT,
+  type KvestPickerIconId,
+  type KvestPickerCategory,
+} from "./icons";
