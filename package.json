@@ -19,6 +19,7 @@
   "files": [
     "dist",
     "src/styles.css",
+    "assets",
     "docs"
   ],
   "scripts": {
