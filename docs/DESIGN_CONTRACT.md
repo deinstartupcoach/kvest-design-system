@@ -216,3 +216,23 @@
 | `deals` | 10 | `phone` · `calendar` · `mail` · `message-square` · `bar-chart-3` · `file-text` · `scroll-text` · `search` · `pen-line` · `coins` |
 | `energy` | 10 | `flame` · `biceps-flexed` · `sprout` · `thumbs-down` · `ice-cream-cone` · `bike` · `dumbbell` · `zap` · `lightbulb` · `star` |
 | `contacts` | 19 | `handshake` · `feather` · `user` · `users` · `briefcase` · `building-2` · `landmark` · `home` · `award` · `crown` · `tag` · `heart` · `shield-check` · `globe` · `compass` · `graduation-cap` · `bot` · `palette` · `ticket` |
+
+---
+
+## 9. Keyboard & Shortcut Contract (`Alt / AltGr`)
+
+| Shortcut | Scope | Action |
+|---|---|---|
+| `Tab` | Navigation | Submenü zyklisch wechseln |
+| `Alt / AltGr + Tab` | Navigation | Hauptmenü zyklisch wechseln |
+| `Alt / AltGr + ← / →` | 2D-Grid / Horizontal | Investor-Cards (Aktivitäten), Kalender-Tage, Pipeline-Stages, Grid-Spalten |
+| `Alt / AltGr + ↑ / ↓` | 2D-Grid / Vertikal | Kontakte, Aktivitäten-Listen (Mails, Aufgaben, Termine, Stream), Pipeline-Cards |
+| `Alt / AltGr + Enter` | Kontext | Primäre Klick-Aktion auf selektiertem Element (Popup öffnen / schließen) |
+| `Alt / AltGr + M` | Global | Neue Nachricht (`Message`) — von überall |
+| `Alt / AltGr + T` | Global | Neue Aufgabe (`Task`-Popup) — von überall |
+| `Alt / AltGr + C` | Global | Neuer Termin (`Calendar`-Popup) — von überall |
+| `Alt / AltGr + F` | Global | Suchfeld fokussieren (`Finder`) |
+| `Alt / AltGr + E` | Kontext | Bearbeiten (`Edit`) |
+| `Alt / AltGr + S` | Kontext | Speichern (`Save`) |
+| `Alt / AltGr + N` | Kontext | Neues Element passend zum aktuellen Kontext (`New`) |
+| `Esc` | Global | Immer Abbrechen / Schließen |

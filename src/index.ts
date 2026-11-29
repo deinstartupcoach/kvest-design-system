@@ -67,3 +67,10 @@ export {
   type KvestPickerIconId,
   type KvestPickerCategory,
 } from "./icons";
+
+export {
+  KVEST_SHORTCUTS,
+  isKvestAltModifier,
+  type KvestShortcutSpec,
+  type KvestShortcutScope,
+} from "./shortcuts";
