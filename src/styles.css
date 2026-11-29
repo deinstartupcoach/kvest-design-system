@@ -1,0 +1,173 @@
+:root {
+  --surface-canvas: #041D1E;
+  --surface-shell: #062223;
+  --surface-page: #0D3435;
+  --surface-card: #103C3E;
+  --surface-elevated: #15403F;
+  --surface-moss: #153A2F;
+
+  --sand-list: #EBE8DC;
+  --sand-canvas: #EDE8E1;
+  --sand-tile: #F7F4EA;
+  --sand-header: #F1EEE4;
+  --sand-ink: #231F1D;
+  --sand-ink-muted: #5A514C;
+  --sand-hatch: repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(21, 58, 47, 0.032) 10px, rgba(21, 58, 47, 0.032) 11.5px);
+
+  --chat-outbound-bg: #E8F2F0;
+  --chat-outbound-border: #169488;
+
+  --accent-mint: #00D492;
+  --accent-mint-hover: #19E3A4;
+  --accent-orange: #D66313;
+  --accent-orange-hover: #BB540F;
+  --accent-terracotta: #E67E5A;
+  --accent-amber: #FBBF24;
+  --accent-violet: #A78BFA;
+  --accent-danger: #F87171;
+  --accent-rose: #E11D48;
+
+  --activity-mail: #2563EB;
+  --activity-event: #169488;
+  --activity-task: #D97706;
+  --activity-note: #7C3AED;
+  --activity-delete: #E11D48;
+  --flow-connector-line: rgba(21, 58, 47, 0.45);
+
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-moss: #1E5450;
+  --text-primary: #F8F8F8;
+  --text-muted: #93A8A2;
+  --text-label: #00BA83;
+
+  --r-control: 6px;
+  --r-tile: 8px;
+  --r-card: 12px;
+  --r-full: 9999px;
+
+  --font-header: "Inter", system-ui, sans-serif;
+  --font-label: "Geist", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-display: "Uxum Bold", sans-serif;
+
+  --glow-mint: 0 0 10px rgba(0, 212, 146, 0.28);
+  --glow-mint-invert: 0 0 12px rgba(0, 212, 146, 0.38);
+
+  --duration-tactile: 150ms;
+  --duration-tactile-press: 75ms;
+  --ease-tactile: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html {
+  font-size: 15px;
+  scrollbar-gutter: stable;
+}
+
+svg.lucide {
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kvest-sand-bg-hatched {
+  background-color: var(--sand-tile);
+  background-image: var(--sand-hatch);
+}
+
+/* 45° Micro-Hatching — Center-Column Action Buttons Only */
+.sand-hatch-blue {
+  background:
+    repeating-linear-gradient(-45deg, rgba(59, 130, 246, 0.06) 0 1px, transparent 1px 7px),
+    rgba(96, 165, 250, 0.09);
+}
+.sand-hatch-blue:hover {
+  background:
+    repeating-linear-gradient(-45deg, rgba(59, 130, 246, 0.10) 0 1px, transparent 1px 7px),
+    rgba(96, 165, 250, 0.20);
+}
+
+.sand-hatch-green {
+  background:
+    repeating-linear-gradient(-45deg, rgba(22, 163, 74, 0.06) 0 1px, transparent 1px 7px),
+    rgba(74, 222, 128, 0.08);
+}
+.sand-hatch-green:hover {
+  background:
+    repeating-linear-gradient(-45deg, rgba(22, 163, 74, 0.10) 0 1px, transparent 1px 7px),
+    rgba(74, 222, 128, 0.19);
+}
+
+.sand-hatch-amber {
+  background:
+    repeating-linear-gradient(-45deg, rgba(180, 118, 12, 0.06) 0 1px, transparent 1px 7px),
+    rgba(251, 191, 36, 0.10);
+}
+.sand-hatch-amber:hover {
+  background:
+    repeating-linear-gradient(-45deg, rgba(180, 118, 12, 0.10) 0 1px, transparent 1px 7px),
+    rgba(251, 191, 36, 0.22);
+}
+
+.sand-hatch-violet {
+  background:
+    repeating-linear-gradient(-45deg, rgba(124, 58, 237, 0.06) 0 1px, transparent 1px 7px),
+    rgba(167, 139, 250, 0.08);
+}
+.sand-hatch-violet:hover {
+  background:
+    repeating-linear-gradient(-45deg, rgba(124, 58, 237, 0.10) 0 1px, transparent 1px 7px),
+    rgba(167, 139, 250, 0.20);
+}
+
+.sand-hatch-rose {
+  background:
+    repeating-linear-gradient(-45deg, rgba(225, 29, 72, 0.055) 0 1px, transparent 1px 7px),
+    rgba(244, 114, 182, 0.09);
+}
+.sand-hatch-rose:hover {
+  background:
+    repeating-linear-gradient(-45deg, rgba(225, 29, 72, 0.095) 0 1px, transparent 1px 7px),
+    rgba(244, 114, 182, 0.20);
+}
+
+.sand-hatch-orange {
+  background:
+    repeating-linear-gradient(-45deg, rgba(214, 99, 19, 0.06) 0 1px, transparent 1px 7px),
+    rgba(251, 146, 60, 0.08);
+}
+.sand-hatch-orange:hover {
+  background:
+    repeating-linear-gradient(-45deg, rgba(214, 99, 19, 0.10) 0 1px, transparent 1px 7px),
+    rgba(251, 146, 60, 0.19);
+}
+
+/* Inverted Sort & Toggle Buttons */
+.kvest-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-control);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: var(--surface-page);
+  color: var(--text-muted);
+  transition: all var(--duration-tactile) var(--ease-tactile);
+}
+.kvest-sort-btn:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+}
+.kvest-sort-btn[data-state="desc"],
+.kvest-sort-btn[data-state="active"] {
+  border: 1px solid var(--accent-mint);
+  background: var(--accent-mint);
+  color: #001A1B;
+  box-shadow: var(--glow-mint);
+}
+.kvest-sort-btn[data-state="asc"] {
+  border: 2px solid var(--accent-mint);
+  background: var(--surface-shell);
+  color: var(--accent-mint);
+  box-shadow: var(--glow-mint-invert);
+}

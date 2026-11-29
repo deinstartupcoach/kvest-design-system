@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kvest Design System v4.0 — Desktop &amp; Mobile</title>
+  <style>
+    :root {
+      --canvas: #041D1E;
+      --shell: #062223;
+      --page: #0D3435;
+      --card: #103C3E;
+      --elevated: #15403F;
+      --moss: #153A2F;
+      --sand-list: #EBE8DC;
+      --sand-canvas: #EDE8E1;
+      --sand-tile: #F7F4EA;
+      --sand-header: #F1EEE4;
+      --sand-ink: #231F1D;
+      --sand-muted: #5A514C;
+      --mint: #00D492;
+      --mint-hover: #19E3A4;
+      --orange: #D66313;
+      --orange-hover: #BB540F;
+      --terracotta: #E67E5A;
+      --amber: #FBBF24;
+      --violet: #A78BFA;
+      --danger: #F87171;
+      --rose: #E11D48;
+      --mail: #2563EB;
+      --event: #169488;
+      --task: #D97706;
+      --note: #7C3AED;
+      --flow-line: rgba(21, 58, 47, 0.45);
+      --text: #F8F8F8;
+      --muted: #93A8A2;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-moss: #1E5450;
+      --sand-hatch: repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(21, 58, 47, 0.032) 10px, rgba(21, 58, 47, 0.032) 11.5px);
+      --glow-mint: 0 0 10px rgba(0, 212, 146, 0.28);
+      --glow-mint-inv: 0 0 12px rgba(0, 212, 146, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 15px; scrollbar-gutter: stable; scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--canvas);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    /* Sticky Top Index */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 52px;
+      background: var(--shell);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      gap: 16px;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .brand-chevrons { color: #FD8805; font-weight: 900; }
+    .brand-ver {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(0, 212, 146, 0.14);
+      border: 1px solid rgba(0, 212, 146, 0.38);
+      color: var(--mint);
+    }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.06); }
+
+    .wrap {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 24px 24px 100px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .sec {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--page);
+      overflow: hidden;
+    }
+    .sec-head {
+      min-height: 46px;
+      background: var(--moss);
+      border-bottom: 1px solid var(--border-moss);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sec-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--mint);
+      background: rgba(0, 212, 146, 0.14);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .sec-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .sec-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sub-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #00BA83;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+    .grid-7 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+    .flex-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    @media (max-width: 1080px) {
+      .grid-4, .grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Swatches */
+    .swatch {
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      overflow: hidden;
+    }
+    .swatch-fill { height: 52px; border-bottom: 1px solid var(--border); }
+    .swatch-meta { padding: 8px 10px; font-size: 11.5px; }
+    .swatch-name { font-weight: 600; color: #fff; }
+    .swatch-hex { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .tag-dot {
+      height: 30px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #001A1B;
+    }
+
+    /* Hatching Recipes */
+    .sand-box {
+      border-radius: 6px;
+      border: 1px solid var(--border-moss);
+      background-color: var(--sand-tile);
+      background-image: var(--sand-hatch);
+      color: var(--sand-ink);
+      padding: 16px;
+    }
+    .hb {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .hb.icon { width: 28px; height: 28px; padding: 0; }
+    .hb.blue {
+      border-color: rgba(59, 130, 246, 0.26); color: #132F54;
+      background: repeating-linear-gradient(-45deg, rgba(59,130,246,0.06) 0 1px, transparent 1px 7px), rgba(96,165,250,0.09);
+    }
+    .hb.blue:hover {
+      border-color: rgba(59, 130, 246, 0.44);
+      background: repeating-linear-gradient(-45deg, rgba(59,130,246,0.10) 0 1px, transparent 1px 7px), rgba(96,165,250,0.20);
+    }
+    .hb.green {
+      border-color: rgba(22, 163, 74, 0.25); color: #123D24;
+      background: repeating-linear-gradient(-45deg, rgba(22,163,74,0.06) 0 1px, transparent 1px 7px), rgba(74,222,128,0.08);
+    }
+    .hb.green:hover {
+      border-color: rgba(22, 163, 74, 0.42);
+      background: repeating-linear-gradient(-45deg, rgba(22,163,74,0.10) 0 1px, transparent 1px 7px), rgba(74,222,128,0.19);
+    }
+    .hb.amber {
+      border-color: rgba(180, 118, 12, 0.28); color: #4A3004;
+      background: repeating-linear-gradient(-45deg, rgba(180,118,12,0.06) 0 1px, transparent 1px 7px), rgba(251,191,36,0.10);
+    }
+    .hb.amber:hover {
+      border-color: rgba(180, 118, 12, 0.46);
+      background: repeating-linear-gradient(-45deg, rgba(180,118,12,0.10) 0 1px, transparent 1px 7px), rgba(251,191,36,0.22);
+    }
+    .hb.violet {
+      border-color: rgba(124, 58, 237, 0.26); color: #321C61;
+      background: repeating-linear-gradient(-45deg, rgba(124,58,237,0.06) 0 1px, transparent 1px 7px), rgba(167,139,250,0.08);
+    }
+    .hb.violet:hover {
+      border-color: rgba(124, 58, 237, 0.44);
+      background: repeating-linear-gradient(-45deg, rgba(124,58,237,0.10) 0 1px, transparent 1px 7px), rgba(167,139,250,0.20);
+    }
+    .hb.rose {
+      border-color: rgba(225, 29, 72, 0.24); color: #6B122B;
+      background: repeating-linear-gradient(-45deg, rgba(225,29,72,0.055) 0 1px, transparent 1px 7px), rgba(244,114,182,0.09);
+    }
+    .hb.rose:hover {
+      border-color: rgba(225, 29, 72, 0.42);
+      background: repeating-linear-gradient(-45deg, rgba(225,29,72,0.095) 0 1px, transparent 1px 7px), rgba(244,114,182,0.20);
+    }
+    .hb.orange {
+      border-color: rgba(214, 99, 19, 0.25); color: #542506;
+      background: repeating-linear-gradient(-45deg, rgba(214,99,19,0.06) 0 1px, transparent 1px 7px), rgba(251,146,60,0.08);
+    }
+    .hb.orange:hover {
+      border-color: rgba(214, 99, 19, 0.42);
+      background: repeating-linear-gradient(-45deg, rgba(214,99,19,0.10) 0 1px, transparent 1px 7px), rgba(251,146,60,0.19);
+    }
+
+    /* Flat & Inverted Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+    .btn-cta { background: var(--orange); border-color: var(--orange); color: #fff; }
+    .btn-cta:hover { background: var(--orange-hover); }
+    .btn-turquoise { background: #082A2B; border-color: rgba(0,212,146,0.35); color: #E8F3F1; }
+    .btn-turquoise:hover { border-color: rgba(0,212,146,0.70); background: var(--moss); }
+    .btn-ghost { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.15); color: #E8F2F0; }
+    .btn-danger { background: rgba(248,113,113,0.10); border-color: rgba(248,113,113,0.35); color: var(--danger); }
+    .btn-magic { background: rgba(251,146,60,0.85); color: #fff; width: 40px; padding: 0; }
+
+    .sq-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: var(--page);
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .sq-btn:hover { border-color: rgba(255,255,255,0.25); color: #fff; }
+    .sq-btn.desc, .sq-btn.mint-active {
+      border: 1px solid var(--mint);
+      background: var(--mint);
+      color: #001A1B;
+      box-shadow: var(--glow-mint);
+    }
+    .sq-btn.asc {
+      border: 2px solid var(--mint);
+      background: var(--shell);
+      color: var(--mint);
+      box-shadow: var(--glow-mint-inv);
+    }
+    .sq-btn.clear-inactive {
+      border-color: rgba(0, 186, 131, 0.28);
+      background: #0F3530;
+      color: #5E9487;
+    }
+    .sq-btn.clear-active {
+      border-color: var(--orange);
+      background: var(--orange);
+      color: #fff;
+    }
+
+    /* Inputs & Pills */
+    .dark-input {
+      height: 40px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.11);
+      background: var(--elevated);
+      color: #fff;
+      padding: 0 12px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .sand-input {
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid #D8CEBC;
+      background: #FAF7F0;
+      color: var(--sand-ink);
+      padding: 0 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid;
+      white-space: nowrap;
+    }
+
+    /* Stream Flow Connectors */
+    .stream-card {
+      background: #fff;
+      border: 1px solid rgba(0,26,27,0.12);
+      border-left: 4px solid;
+      border-radius: 6px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .flow-link {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      padding: 6px 0 6px 26px;
+    }
+    .flow-stem {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .flow-node {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(21,58,47,0.22);
+    }
+    .flow-bar-v {
+      width: 2.5px;
+      height: 22px;
+      background: var(--flow-line);
+    }
+    .flow-bar-h {
+      height: 2.5px;
+      width: 44px;
+      background: var(--flow-line);
+    }
+
+    /* Investor Card */
+    .inv-card {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      border-left: 4px solid #60A5FA;
+      background: var(--card);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cta-mini {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid rgba(230,126,90,0.40);
+      background: rgba(230,126,90,0.14);
+      color: var(--terracotta);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Modal Specimen */
+    .modal-box {
+      border-radius: 12px;
+      border: 1px solid rgba(0,26,27,0.16);
+      border-left: 4px solid var(--task);
+      background: var(--sand-tile);
+      color: var(--sand-ink);
+      overflow: hidden;
+    }
+    .modal-head {
+      background: var(--moss);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .modal-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+
+    /* Calendar Tile */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+    .cal-tile {
+      min-height: 68px;
+      border-radius: 8px;
+      border: 1px solid rgba(22, 148, 136, 0.25);
+      background: var(--sand-tile);
+      color: var(--sand-ink);
+      padding: 6px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .cal-tile.weekend { background-image: var(--sand-hatch); }
+    .cal-tile.today { background: var(--mint); color: #fff; border-color: var(--mint); }
+
+    /* Workout Done Overlay */
+    .workout-card {
+      position: relative;
+      border-radius: 6px;
+      border: 1px solid rgba(0,26,27,0.14);
+      border-left: 4px solid var(--task);
+      background: #fff;
+      color: var(--sand-ink);
+      padding: 14px;
+    }
+    .done-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    /* Mobile Frame */
+    .phone-frame {
+      width: 375px;
+      max-width: 100%;
+      border-radius: 26px;
+      border: 2px solid rgba(0, 212, 146, 0.35);
+      background: var(--canvas);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .phone-header {
+      height: 52px;
+      background: var(--shell);
+      border-bottom: 1px solid var(--border);
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .phone-burger {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      background: var(--mint);
+      color: var(--shell);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+    .phone-body { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+    .m-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 6px;
+      background: #082B2C;
+      border: 1px solid var(--border);
+    }
+    .m-nav-tile {
+      height: 38px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .m-nav-tile.on {
+      background: var(--moss);
+      color: #fff;
+      border: 1px solid rgba(0,212,146,0.4);
+    }
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #082B2C;
+    }
+    .step-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background: var(--mint);
+      color: var(--shell);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+    .touch-cta {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      border: 1px solid rgba(230,126,90,0.40);
+      background: rgba(230,126,90,0.14);
+      color: var(--terracotta);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="brand-mark">
+      <span class="brand-chevrons">&gt;&gt;</span><span>kvest</span>
+      <span class="brand-ver">Design System v4.0</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#s1">01 Brand &amp; Surfaces</a>
+      <a href="#s2">02 Hatching</a>
+      <a href="#s3">03 Buttons &amp; Invert</a>
+      <a href="#s4">04 Scales &amp; Pills</a>
+      <a href="#s5">05 Stream &amp; Flow-Nodes</a>
+      <a href="#s6">06 Modals &amp; Overlays</a>
+      <a href="#s7">07 Desktop Modules</a>
+      <a href="#s8">08 Mobile Daily-Ops</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- 01 BRAND, SURFACES & 28 TAGGING COLORS -->
+    <section id="s1" class="sec">
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-num">01</span> Brand, Surfaces, Radii &amp; 28 Tagging Colors</div>
+        <div class="sec-tag">5 Dark · 4 Sand · 4 Radii (6/8/12/full)</div>
+      </div>
+      <div class="sec-body">
+        <div>
+          <div class="sub-label">Dark Surfaces</div>
+          <div class="grid-6">
+            <div class="swatch"><div class="swatch-fill" style="background:#041D1E"></div><div class="swatch-meta"><div class="swatch-name">Canvas</div><div class="swatch-hex">#041D1E</div></div></div>
+            <div class="swatch"><div class="swatch-fill" style="background:#062223"></div><div class="swatch-meta"><div class="swatch-name">Shell (52px)</div><div class="swatch-hex">#062223</div></div></div>
+            <div class="swatch"><div class="swatch-fill" style="background:#0D3435"></div><div class="swatch-meta"><div class="swatch-name">Page</div><div class="swatch-hex">#0D3435</div></div></div>
+            <div class="swatch"><div class="swatch-fill" style="background:#103C3E"></div><div class="swatch-meta"><div class="swatch-name">Card</div><div class="swatch-hex">#103C3E</div></div></div>
+            <div class="swatch"><div class="swatch-fill" style="background:#15403F"></div><div class="swatch-meta"><div class="swatch-name">Elevated</div><div class="swatch-hex">#15403F</div></div></div>
+            <div class="swatch"><div class="swatch-fill" style="background:#153A2F"></div><div class="swatch-meta"><div class="swatch-name">Moss Header</div><div class="swatch-hex">#153A2F</div></div></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sub-label">Sand Surfaces &amp; Accents</div>
+          <div class="grid-6">
+            <div class="swatch"><div class="swatch-fill" style="background:#EBE8DC"></div><div class="swatch-meta"><div class="swatch-name">Sand List</div><div class="swatch-hex">#EBE8DC</div></div></div>
+            <div class="swatch"><div class="swatch-fill" style="background:#EDE8E1"></div><div class="swatch-meta"><div class="swatch-name">Sand Canvas</div><div class="swatch-hex">#EDE8E1</div></div></div>
+            <div class="swatch"><div class="swatch-fill" style="background:#F7F4EA"></div><div class="swatch-meta"><div class="swatch-name">Sand Tile</div><div class="swatch-hex">#F7F4EA</div></div></div>
+            <div class="swatch"><div class="swatch-fill" style="background:#00D492"></div><div class="swatch-meta"><div class="swatch-name">Mint</div><div class="swatch-hex">#00D492</div></div></div>
+            <div class="swatch"><div class="swatch-fill" style="background:#D66313"></div><div class="swatch-meta"><div class="swatch-name">Orange CTA</div><div class="swatch-hex">#D66313</div></div></div>
+            <div class="swatch"><div class="swatch-fill" style="background:#E67E5A"></div><div class="swatch-meta"><div class="swatch-name">Terracotta</div><div class="swatch-hex">#E67E5A</div></div></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sub-label">28 Kvest Tagging Colors (7×4)</div>
+          <div class="grid-7" id="tagGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 HATCHING (BACKGROUND & CENTER BUTTONS) -->
+    <section id="s2" class="sec">
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-num">02</span> Hatching — Background &amp; Center-Column Buttons</div>
+        <div class="sec-tag">-45deg · BG 10px/11.5px (0.032) · Buttons 1px/7px (0.06 → 0.10)</div>
+      </div>
+      <div class="sec-body">
+        <div class="sand-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <span style="font-size:12px;font-weight:700;color:#153A2F;">--sand-hatch Background Surface</span>
+            <span style="font-size:11px;font-family:ui-monospace,monospace;color:#5A514C;">Center Column Only</span>
+          </div>
+          <div class="flex-row">
+            <button class="hb blue">Antworten (Blue)</button>
+            <button class="hb green">+ Termin / Fertig (Green)</button>
+            <button class="hb amber">+ Aufgabe / Snooze (Amber)</button>
+            <button class="hb violet">+ Notiz (Violet)</button>
+            <button class="hb rose">Löschen (Rose)</button>
+            <button class="hb rose icon" title="Löschen">✕</button>
+            <button class="hb orange">Follow-up (Orange)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 BUTTONS, INVERTED SORT & TOOLBAR CONTRACT -->
+    <section id="s3" class="sec">
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-num">03</span> Flat Buttons, Inverted Sort/Toggle (Mint Glow) &amp; Toolbar Order</div>
+        <div class="sec-tag">h-10 (40px) · Filter löschen ALWAYS rightmost</div>
+      </div>
+      <div class="sec-body">
+        <div>
+          <div class="sub-label">Flat Action Buttons</div>
+          <div class="flex-row">
+            <button class="btn btn-cta">+ Neu / CTA</button>
+            <button class="btn btn-turquoise">Turquoise Action</button>
+            <button class="btn btn-ghost">Ghost Action</button>
+            <button class="btn btn-danger">Danger Action</button>
+            <button class="btn btn-magic" title="Magic">✦</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="sub-label">Interactive Toolbar Order: [Search] → [Filter] → [Sort 3-State / Random Dices] → [Filter löschen]</div>
+          <div class="flex-row">
+            <input class="dark-input" style="width:200px" value="Suchen…" readonly />
+            <div class="dark-input" style="display:flex;align-items:center;gap:8px;width:130px;justify-content:space-between;"><span>Stages</span><span>▾</span></div>
+
+            <!-- Interactive 3-state sort buttons -->
+            <button class="sq-btn" data-sort="clock" title="1. Klick Mint · 2. Klick Invertiert + Glow">◷</button>
+            <button class="sq-btn asc" data-sort="zap" title="2. Klick Invertiert (Variante C + Glow)">⚡</button>
+            <button class="sq-btn desc" data-sort="layers" title="1. Klick Voll-Mint + Glow">▤</button>
+
+            <!-- Interactive Random Dices -->
+            <button class="sq-btn mint-active" id="diceBtn" title="Zufällige Anordnung (Kontakte)">⚄</button>
+
+            <!-- Filter löschen ALWAYS rightmost -->
+            <button class="sq-btn clear-inactive" id="clearBtn" title="Filter löschen (immer ganz rechts)">⌫</button>
+            <span id="toolbarState" style="font-size:11.5px;color:var(--mint);font-family:ui-monospace,monospace;">sort:zap=asc(invert) · dice=active</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 3 GLOBAL 1-5 SCALES & PILLS -->
+    <section id="s4" class="sec">
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-num">04</span> 3 Global 1–5 Scales, Role/Stage Pills &amp; Status Badges</div>
+        <div class="sec-tag">Lucide Line 2.2px · h-[26px] Pills</div>
+      </div>
+      <div class="sec-body">
+        <div class="grid-3">
+          <div style="padding:12px;border-radius:8px;background:var(--card);border:1px solid var(--border);">
+            <div class="sub-label">Ext. Rating (Amber #FBBF24)</div>
+            <div style="font-size:18px;letter-spacing:2px;color:#FBBF24;">★★★☆<span style="opacity:0.2">☆</span></div>
+          </div>
+          <div style="padding:12px;border-radius:8px;background:var(--card);border:1px solid var(--border);">
+            <div class="sub-label">Int. Rating (Mint #00D492)</div>
+            <div style="font-size:18px;letter-spacing:2px;color:#00D492;">★★★★<span style="opacity:0.2">★</span></div>
+          </div>
+          <div style="padding:12px;border-radius:8px;background:var(--card);border:1px solid var(--border);">
+            <div class="sub-label">Difficulty (Violet #A78BFA)</div>
+            <div style="font-size:18px;letter-spacing:2px;color:#A78BFA;">⛨⛨⛨<span style="opacity:0.2">⛨⛨</span></div>
+          </div>
+        </div>
+        <div class="flex-row">
+          <span class="pill" style="border-color:#60A5FA70;background:#60A5FA1A;color:#60A5FA;">VC / Lead</span>
+          <span class="pill" style="border-color:#00D49270;background:#00D4921A;color:#00D492;">Term Sheet</span>
+          <span class="pill" style="border-color:#FBBF2470;background:#FBBF241A;color:#FDE68A;">Heute: 2</span>
+          <span class="pill" style="border-color:#F8717170;background:#F871711A;color:#FCA5A5;">Überfällig: 1</span>
+          <span class="pill" style="border-color:#D6631370;background:#D663131A;color:#FDBA74;">QA Low-Star</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 STREAM FLOW-NODES, 4px COLOR-TAGGING & HARMONIZED COMPOSER -->
+    <section id="s5" class="sec">
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-num">05</span> Stream Flow-Nodes (•───•), 4px Color-Tagging &amp; Harmonized Composer</div>
+        <div class="sec-tag">border-l-4 (4px) · Connector 2.5px · Nodes 10px · mb-[100px]</div>
+      </div>
+      <div class="sec-body">
+        <div style="border-radius:6px;overflow:hidden;border:1px solid var(--border-moss);">
+          <!-- Top Strip -->
+          <div style="background:var(--sand-header);padding:8px 14px;border-bottom:1px solid rgba(0,26,27,0.10);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:var(--sand-ink);">
+            <div class="flex-row" style="gap:4px;">
+              <span style="background:var(--moss);color:#fff;padding:4px 10px;border-radius:5px;font-size:12px;font-weight:600;">Alle</span>
+              <span style="padding:4px 10px;font-size:12px;font-weight:600;color:#4F4742;">Mails</span>
+              <span style="padding:4px 10px;font-size:12px;font-weight:600;color:#4F4742;">Aufgaben</span>
+              <span style="padding:4px 10px;font-size:12px;font-weight:600;color:#4F4742;">Termine</span>
+            </div>
+            <div class="flex-row" style="gap:6px;">
+              <button class="hb green">+ Termin</button>
+              <button class="hb amber">+ Aufgabe</button>
+              <button class="hb amber">Snooze ▾</button>
+            </div>
+          </div>
+
+          <!-- Hatched Stream Body with Flow Connectors -->
+          <div class="sand-box" style="border:none;border-radius:0;">
+            <div class="stream-card" style="border-left-color:var(--mail);">
+              <div>
+                <div style="font-size:13.5px;font-weight:700;">Re: Series A Deck &amp; Data Room</div>
+                <div style="font-size:11.5px;color:var(--sand-muted);">Mail · Inbound · Heute 09:42</div>
+              </div>
+              <button class="hb blue">Antworten</button>
+            </div>
+
+            <!-- Vertical Flow Connector Mail -> Task -->
+            <div class="flow-link">
+              <div class="flow-stem">
+                <span class="flow-node" style="background:var(--mail);"></span>
+                <span class="flow-bar-v"></span>
+                <span class="flow-node" style="background:var(--task);"></span>
+              </div>
+              <span style="margin-left:10px;font-size:11px;font-weight:600;color:var(--sand-muted);">2.5px Moss Connector · 10px Docking Nodes (Mail → Aufgabe)</span>
+            </div>
+
+            <div class="stream-card" style="border-left-color:var(--task);">
+              <div>
+                <div style="font-size:13.5px;font-weight:700;">Financial Model v3 senden</div>
+                <div style="font-size:11.5px;color:var(--sand-muted);">Aufgabe · Fällig +3T · Team</div>
+              </div>
+              <div class="flex-row" style="gap:6px;">
+                <button class="hb green">Fertig</button>
+                <button class="hb rose icon" title="Löschen">✕</button>
+              </div>
+            </div>
+
+            <!-- Horizontal Flow Connector Specimen -->
+            <div class="flow-link">
+              <span class="flow-node" style="background:var(--task);"></span>
+              <span class="flow-bar-h"></span>
+              <span class="flow-node" style="background:var(--event);"></span>
+              <span style="margin-left:10px;font-size:11px;font-weight:600;color:var(--sand-muted);">Aufgabe → Termin (#169488)</span>
+            </div>
+
+            <div class="stream-card" style="border-left-color:var(--event);">
+              <div>
+                <div style="font-size:13.5px;font-weight:700;">Partner Deep-Dive Call</div>
+                <div style="font-size:11.5px;color:var(--sand-muted);">Termin · Do 14:00 · 45m</div>
+              </div>
+              <button class="hb green">Öffnen</button>
+            </div>
+          </div>
+
+          <!-- Solid Bottom Direct-Composer -->
+          <div style="background:var(--sand-header);border-top:1px solid rgba(0,26,27,0.12);padding:10px 14px;color:var(--sand-ink);">
+            <div class="flex-row" style="gap:6px;margin-bottom:8px;">
+              <span style="background:var(--moss);color:#fff;padding:3px 9px;border-radius:5px;font-size:11.5px;font-weight:600;">Nachricht</span>
+              <span style="padding:3px 9px;font-size:11.5px;font-weight:600;color:#4F4742;">Notiz (intern)</span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <input class="sand-input" style="flex:1;height:38px;background:#fff;" value="Nachricht direkt schreiben…" readonly />
+              <button class="btn btn-cta" style="height:38px;">Senden</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 MODALS & OVERLAYS -->
+    <section id="s6" class="sec">
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-num">06</span> Global CreateTaskEventDialog, SnoozePopover &amp; CheckbackToast</div>
+        <div class="sec-tag">Titel · Datum · Inhalt · Personen (Team · Investoren · Andere)</div>
+      </div>
+      <div class="sec-body">
+        <div class="grid-2">
+          <!-- CreateTaskEventDialog Specimen -->
+          <div class="modal-box" id="modalSpecimen">
+            <div class="modal-head">
+              <span id="modalTitle">Neue Aufgabe</span>
+              <div class="flex-row" style="gap:6px;">
+                <button class="btn" style="height:26px;font-size:11px;padding:0 8px;background:rgba(255,255,255,0.14);color:#fff;" id="toggleModalMode">Switch Aufgabe / Termin</button>
+              </div>
+            </div>
+            <div class="modal-body">
+              <input class="sand-input" value="Titel: Financial Model nachreichen" readonly />
+              <div class="flex-row" id="modalDateRow" style="gap:6px;">
+                <span class="pill" style="background:var(--moss);color:#fff;border-color:var(--moss);">+3 Tage</span>
+                <span class="pill" style="background:#fff;color:var(--sand-ink);border-color:#D8CEBC;">Heute</span>
+                <span class="pill" style="background:#fff;color:var(--sand-ink);border-color:#D8CEBC;">+7 Tage</span>
+                <span class="pill" style="background:#fff;color:var(--sand-ink);border-color:#D8CEBC;">+14 Tage</span>
+                <input class="sand-input" type="date" value="2026-12-02" style="width:130px;height:26px;" />
+              </div>
+              <textarea class="sand-input" style="height:54px;padding-top:6px;resize:none;" readonly>Inhalt: Q4 Cohort-Daten ergänzen</textarea>
+              <div class="flex-row" style="gap:6px;">
+                <span class="pill" style="background:rgba(21,58,47,0.12);color:#153A2F;border-color:rgba(21,58,47,0.3);">Team: Max</span>
+                <span class="pill" style="background:rgba(37,99,235,0.10);color:#132F54;border-color:rgba(37,99,235,0.3);">Investor: Leta Capital</span>
+                <span class="pill" style="background:#fff;color:#5A514C;border-color:#D8CEBC;">+ Andere Person</span>
+              </div>
+              <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px;">
+                <button class="btn" style="height:34px;font-size:12.5px;background:transparent;color:var(--sand-muted);border-color:#D8CEBC;">Abbrechen</button>
+                <button class="btn btn-cta" style="height:34px;font-size:12.5px;">Anlegen</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Snooze + Checkback Toast + Workout Card -->
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="border-radius:8px;border:1px solid #D4CCBD;background:#fff;color:var(--sand-ink);padding:12px;">
+              <div style="font-size:11.5px;font-weight:700;margin-bottom:8px;">SnoozePopover</div>
+              <div class="flex-row" style="gap:6px;">
+                <span class="pill" style="background:#FAF7F0;color:var(--sand-ink);border-color:#E2DACB;">Morgen (+1T)</span>
+                <span class="pill" style="background:#FAF7F0;color:var(--sand-ink);border-color:#E2DACB;">+3 Tage</span>
+                <span class="pill" style="background:#FAF7F0;color:var(--sand-ink);border-color:#E2DACB;">+7 Tage</span>
+                <span class="pill" style="background:#FAF7F0;color:var(--sand-ink);border-color:#E2DACB;">+14 Tage</span>
+              </div>
+            </div>
+
+            <div style="border-radius:8px;border:1px solid rgba(0,212,146,0.4);background:var(--shell);padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <span style="font-size:12.5px;font-weight:600;">Checkback-Toast</span>
+              <div class="flex-row" style="gap:6px;">
+                <span class="pill" style="border-color:rgba(0,212,146,0.5);background:rgba(0,212,146,0.14);color:var(--mint);">+3T</span>
+                <span class="pill" style="border-color:rgba(0,212,146,0.5);background:rgba(0,212,146,0.14);color:var(--mint);">+7T</span>
+                <span class="pill" style="border-color:rgba(0,212,146,0.5);background:rgba(0,212,146,0.14);color:var(--mint);">+14T</span>
+              </div>
+            </div>
+
+            <div class="workout-card">
+              <div class="done-badge">✓</div>
+              <div style="font-size:13px;font-weight:700;">Workout Item — Done Overlay (#D66313)</div>
+              <div style="font-size:11.5px;color:var(--sand-muted);margin-top:4px;">Shortcuts: E (Done) · S (Snooze) · → (Skip RedoDot)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 DESKTOP DOMAIN MODULES -->
+    <section id="s7" class="sec">
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-num">07</span> Desktop Domain Modules — Investor Card, Mail Bubbles, Calendar, Rail</div>
+        <div class="sec-tag">Desktop >= 768px</div>
+      </div>
+      <div class="sec-body">
+        <div class="grid-3">
+          <!-- Investor Card 1:1 -->
+          <div class="inv-card">
+            <div style="font-size:15px;font-weight:700;">Alexander Chachava</div>
+            <div style="font-size:12.5px;color:var(--muted);">Leta Capital · Grand Cayman</div>
+            <div class="flex-row" style="gap:6px;">
+              <span class="pill" style="border-color:#60A5FA70;background:#60A5FA1A;color:#60A5FA;">VC</span>
+              <span class="pill" style="border-color:#00D49270;background:#00D4921A;color:#00D492;">In Pipeline</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+              <span style="color:#FBBF24;font-size:14px;">★★★☆<span style="opacity:0.2">☆</span></span>
+              <div class="flex-row" style="gap:5px;">
+                <span class="cta-mini">in</span>
+                <span class="cta-mini">@</span>
+                <span class="cta-mini">↗</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mail Bubbles -->
+          <div class="sand-box" style="display:flex;flex-direction:column;gap:8px;padding:12px;">
+            <div style="align-self:flex-start;max-width:85%;border-radius:8px;border:1.5px solid #60A5FA;background:#fff;padding:8px 10px;font-size:12px;">
+              <strong>Inbound:</strong> Role Border 1.5px
+            </div>
+            <div style="align-self:flex-end;max-width:85%;border-radius:8px;border:1.5px solid #169488;background:#E8F2F0;padding:8px 10px;font-size:12px;">
+              <strong>Outbound:</strong> #E8F2F0 + #169488
+            </div>
+          </div>
+
+          <!-- Calendar Tiles -->
+          <div class="cal-grid">
+            <div class="cal-tile">24</div>
+            <div class="cal-tile">25</div>
+            <div class="cal-tile today">26</div>
+            <div class="cal-tile">27</div>
+            <div class="cal-tile">28</div>
+            <div class="cal-tile weekend">29</div>
+            <div class="cal-tile weekend">30</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 MOBILE DAILY-OPERATIONS (< 768px) -->
+    <section id="s8" class="sec">
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-num">08</span> Mobile Daily-Operations (&lt; 768px)</div>
+        <div class="sec-tag">375px · 44×44px Touch · Zero-Wobble</div>
+      </div>
+      <div class="sec-body">
+        <div class="grid-2" style="align-items:start;">
+          <!-- Phone 1: Contacts + Nav + Random Dices -->
+          <div class="phone-frame">
+            <div class="phone-header">
+              <div class="brand-mark" style="font-size:15px;"><span class="brand-chevrons">&gt;&gt;</span>kvest <span style="font-size:11px;color:var(--mint);font-weight:600;margin-left:4px;">Boboola</span></div>
+              <div class="phone-burger">☰</div>
+            </div>
+            <div class="phone-body">
+              <div class="m-nav-grid">
+                <div class="m-nav-tile on">Kontakte</div>
+                <div class="m-nav-tile">Pipeline</div>
+                <div class="m-nav-tile">Aktivitäten</div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <input class="dark-input" style="flex:1;height:44px;font-size:15px;" value="Kontakte durchsuchen" readonly />
+                <button class="sq-btn mint-active" style="width:44px;height:44px;">⚄</button>
+              </div>
+              <div class="inv-card" style="padding:12px;">
+                <div style="display:flex;justify-content:space-between;gap:10px;">
+                  <div style="display:flex;flex-direction:column;gap:6px;">
+                    <div style="font-size:15px;font-weight:700;">Bauer Venture</div>
+                    <div style="font-size:12px;color:var(--muted);">DE · Berlin</div>
+                    <div style="color:#FBBF24;font-size:14px;">★★★★<span style="opacity:0.2">☆</span></div>
+                    <div class="flex-row" style="gap:5px;">
+                      <span class="pill" style="height:28px;border-color:#60A5FA70;background:#60A5FA1A;color:#60A5FA;">Seed VC</span>
+                      <span class="pill" style="height:28px;border-color:#00D49270;background:#00D4921A;color:#00D492;">Call</span>
+                    </div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:6px;">
+                    <div class="touch-cta">@</div>
+                    <div class="touch-cta">☎</div>
+                    <div class="touch-cta">✓</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone 2: Pipeline Stepper + Mobile 1-Row Icon Mail -->
+          <div class="phone-frame">
+            <div class="phone-header">
+              <div class="brand-mark" style="font-size:15px;"><span class="brand-chevrons">&gt;&gt;</span>kvest <span style="font-size:11px;color:var(--mint);font-weight:600;margin-left:4px;">Pipeline &amp; Mail</span></div>
+              <div class="phone-burger">☰</div>
+            </div>
+            <div class="phone-body">
+              <div class="stepper">
+                <div class="step-arrow">&lt;</div>
+                <div style="text-align:center;">
+                  <div style="font-size:13.5px;font-weight:700;">First Call <span style="background:rgba(255,255,255,0.12);padding:1px 6px;border-radius:6px;font-size:11px;">12</span></div>
+                  <div style="display:flex;gap:5px;justify-content:center;margin-top:5px;">
+                    <span style="width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,0.25);"></span>
+                    <span style="width:16px;height:6px;border-radius:99px;background:var(--mint);"></span>
+                    <span style="width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,0.25);"></span>
+                  </div>
+                </div>
+                <div class="step-arrow">&gt;</div>
+              </div>
+
+              <div style="border-radius:6px;overflow:hidden;border:1px solid var(--border-moss);">
+                <div style="background:var(--moss);padding:8px 10px;display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:13px;font-weight:600;">1-Row Icon Toolbar</span>
+                  <div class="flex-row" style="gap:5px;">
+                    <span style="width:36px;height:36px;border-radius:6px;background:rgba(255,255,255,0.08);display:grid;place-items:center;font-size:13px;">✓</span>
+                    <span style="width:36px;height:36px;border-radius:6px;background:rgba(255,255,255,0.08);display:grid;place-items:center;font-size:13px;">◷</span>
+                    <span style="width:36px;height:36px;border-radius:6px;background:rgba(225,29,72,0.2);color:#FCA5A5;display:grid;place-items:center;font-size:13px;">✕</span>
+                  </div>
+                </div>
+                <div class="sand-box" style="padding:10px;border:none;border-radius:0;">
+                  <div style="font-size:12px;font-weight:600;">p-2.5 Edge-to-Edge Sand Canvas</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Render 28 Kvest Tagging Colors
+    const TAGS = [
+      "#F87171","#FB7185","#FDA4AF","#F472B6","#E879F9","#C084FC","#A78BFA",
+      "#818CF8","#60A5FA","#38BDF8","#22D3EE","#2DD4BF","#34D399","#4ADE80",
+      "#A3E635","#FACC15","#FBBF24","#FB923C","#F97316","#EA580C","#D97706",
+      "#CA8A04","#E67E5A","#C48B6B","#A88463","#D4C2A3","#94A3B8","#64748B"
+    ];
+    const tagGrid = document.getElementById("tagGrid");
+    TAGS.forEach((hex) => {
+      const el = document.createElement("div");
+      el.className = "tag-dot";
+      el.style.background = hex;
+      el.textContent = hex;
+      tagGrid.appendChild(el);
+    });
+
+    // Interactive Sort 3-State + Dice + Clear
+    let activeSort = "zap";
+    let sortDir = "asc";
+    let diceOn = true;
+    let clearOn = false;
+    const stateLabel = document.getElementById("toolbarState");
+
+    function updateToolbar() {
+      document.querySelectorAll("[data-sort]").forEach((btn) => {
+        btn.classList.remove("desc", "asc");
+        if (btn.dataset.sort === activeSort) btn.classList.add(sortDir);
+      });
+      const dice = document.getElementById("diceBtn");
+      dice.classList.toggle("mint-active", diceOn);
+      const clr = document.getElementById("clearBtn");
+      clr.classList.toggle("clear-active", clearOn);
+      clr.classList.toggle("clear-inactive", !clearOn);
+      stateLabel.textContent = `sort:${activeSort}=${sortDir} · dice=${diceOn ? "active" : "inactive"} · clear=${clearOn ? "active" : "inactive"}`;
+    }
+
+    document.querySelectorAll("[data-sort]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.sort;
+        if (activeSort === key) sortDir = sortDir === "desc" ? "asc" : "desc";
+        else { activeSort = key; sortDir = "desc"; }
+        clearOn = true;
+        updateToolbar();
+      });
+    });
+    document.getElementById("diceBtn").addEventListener("click", () => {
+      diceOn = !diceOn;
+      if (diceOn) clearOn = true;
+      updateToolbar();
+    });
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      diceOn = false;
+      clearOn = false;
+      updateToolbar();
+    });
+
+    // Interactive Modal Toggle (Task <-> Event)
+    let isTask = true;
+    document.getElementById("toggleModalMode").addEventListener("click", () => {
+      isTask = !isTask;
+      document.getElementById("modalSpecimen").style.borderLeftColor = isTask ? "var(--task)" : "var(--event)";
+      document.getElementById("modalTitle").textContent = isTask ? "Neue Aufgabe" : "Neuer Termin";
+      document.getElementById("modalDateRow").innerHTML = isTask
+        ? `<span class="pill" style="background:var(--moss);color:#fff;border-color:var(--moss);">+3 Tage</span>
+           <span class="pill" style="background:#fff;color:var(--sand-ink);border-color:#D8CEBC;">Heute</span>
+           <span class="pill" style="background:#fff;color:var(--sand-ink);border-color:#D8CEBC;">+7 Tage</span>
+           <span class="pill" style="background:#fff;color:var(--sand-ink);border-color:#D8CEBC;">+14 Tage</span>
+           <input class="sand-input" type="date" value="2026-12-02" style="width:130px;height:26px;" />`
+        : `<input class="sand-input" type="date" value="2026-12-03" style="width:130px;height:28px;" />
+           <input class="sand-input" type="time" value="14:00" style="width:92px;height:28px;" />
+           <span class="pill" style="background:var(--moss);color:#fff;border-color:var(--moss);">30m</span>
+           <span class="pill" style="background:#fff;color:var(--sand-ink);border-color:#D8CEBC;">45m</span>
+           <span class="pill" style="background:#fff;color:var(--sand-ink);border-color:#D8CEBC;">60m</span>`;
+    });
+  </script>
+</body>
+</html>
