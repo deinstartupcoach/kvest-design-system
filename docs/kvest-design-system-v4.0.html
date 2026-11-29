@@ -945,7 +945,7 @@ document.getElementById("cardsRailGrid").innerHTML = `
   </div>
 `;
 
-// 12: Mail & Calendar
+// 12: Mail & Calendar (mit 24x24px Mint-Datums-Kachel + weißer Schrift für gewählten/heutigen Tag)
 document.getElementById("mailCalGrid").innerHTML = `
   <div class="sand-box" style="display:flex;flex-direction:column;gap:8px;">
     <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:6px;background:rgba(214,99,19,0.12);border:1px solid rgba(214,99,19,0.35);font-size:11.5px;font-weight:600;color:#542506;">
@@ -955,14 +955,23 @@ document.getElementById("mailCalGrid").innerHTML = `
     <div style="align-self:flex-start;max-width:85%;border-radius:8px;border:1.5px solid #60A5FA;background:#fff;padding:8px 10px;font-size:12px;"><strong>Inbound:</strong> Role-Color Border 1.5px</div>
     <div style="align-self:flex-end;max-width:85%;border-radius:8px;border:1.5px solid #169488;background:#E8F2F0;padding:8px 10px;font-size:12px;"><strong>Outbound:</strong> #E8F2F0 + #169488</div>
   </div>
-  <div class="cal-grid">
-    <div class="cal-tile">24</div>
-    <div class="cal-tile">25</div>
-    <div class="cal-tile today">26</div>
-    <div class="cal-tile">27</div>
-    <div class="cal-tile">28</div>
-    <div class="cal-tile wknd">29</div>
-    <div class="cal-tile wknd">30</div>
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <div class="cal-grid">
+      <div class="cal-tile"><span>24</span></div>
+      <div class="cal-tile"><span>25</span></div>
+      <div class="cal-tile" style="border-color:var(--mint);box-shadow:0 0 0 1px rgba(0,212,146,0.35);">
+        <span style="display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--mint);color:#FFFFFF;font-weight:700;font-size:12px;">26</span>
+        <div style="margin-top:5px;padding:2px 5px;border-radius:4px;border-left:3px solid var(--event);background:rgba(22,148,136,0.14);color:#0D3435;font-size:10px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">14:00 Call</div>
+      </div>
+      <div class="cal-tile"><span>27</span></div>
+      <div class="cal-tile"><span>28</span></div>
+      <div class="cal-tile wknd"><span>29</span></div>
+      <div class="cal-tile wknd"><span>30</span></div>
+    </div>
+    <div style="border-radius:6px;background:var(--surface-moss);padding:8px 12px;display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:12.5px;font-weight:600;color:#fff;">Heute im Fokus</span>
+      <span style="font-size:12.5px;font-weight:700;color:#FFFFFF;">Donnerstag, 26. November 2026</span>
+    </div>
   </div>
 `;
 
@@ -988,18 +997,41 @@ document.getElementById("adminModulesGrid").innerHTML = `
   </div>
 `;
 
-// 14: 3 Mobile 375px Frames
+// 14: 6 Complete Mobile 375px Frames (All Daily-Ops Screens)
 document.getElementById("mobileFramesGrid").innerHTML = `
+  <!-- M1: AppShell + Hamburger Drawer -->
+  <div class="phone">
+    <div class="phone-bar">
+      <div class="row" style="gap:6px;"><img src="${LOGO_SHELL}" alt="Kvest" style="height:18px;"/><span class="mono" style="color:var(--mint);">Boboola</span></div>
+      <div class="phone-burger">${ic("x",18,"#062223")}</div>
+    </div>
+    <div class="phone-body">
+      <div style="border-radius:8px;border:1px solid rgba(0,212,146,0.3);background:var(--surface-shell);padding:8px;display:flex;flex-direction:column;gap:4px;">
+        <div style="padding:8px 10px;border-radius:6px;background:var(--surface-moss);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;">${ic("users",15,"#00D492")} Projekte</div>
+        <div style="padding:8px 10px;border-radius:6px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);">${ic("mail",15,"#93A8A2")} E-Mail Settings</div>
+        <div style="padding:8px 10px;border-radius:6px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);">${ic("shield-check",15,"#93A8A2")} System-Admin</div>
+        <div style="border-top:1px solid var(--border);margin-top:4px;padding:8px 10px 4px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);">
+          <span>founder@kvest.io</span>${ic("log-out",14,"#F87171")}
+        </div>
+      </div>
+      <div class="m-nav"><div class="m-tile on">Kontakte</div><div class="m-tile">Pipeline</div><div class="m-tile">Aktivitäten</div></div>
+    </div>
+  </div>
+
+  <!-- M2: Kontakte Toolbar + Filter + MobileInvestorCard -->
   <div class="phone">
     <div class="phone-bar">
       <div class="row" style="gap:6px;"><img src="${LOGO_SHELL}" alt="Kvest" style="height:18px;"/><span class="mono" style="color:var(--mint);">Kontakte</span></div>
       <div class="phone-burger">${ic("menu",18,"#062223")}</div>
     </div>
     <div class="phone-body">
-      <div class="m-nav"><div class="m-tile on">Kontakte</div><div class="m-tile">Pipeline</div><div class="m-tile">Aktivitäten</div></div>
       <div style="display:flex;gap:8px;">
         <input class="dark-in" style="flex:1;height:44px;font-size:15px;" value="Kontakte durchsuchen" readonly/>
         <button class="sq mint-on" style="width:44px;height:44px;">${ic("dices",20,"#001A1B")}</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+        <div class="dark-in" style="height:40px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:600;">${ic("filter",14,"#93A8A2")} Filter <span class="pill" style="height:20px;padding:0 6px;border-color:var(--orange);background:rgba(214,99,19,0.2);color:#FDBA74;">2</span></div>
+        <div class="dark-in" style="height:40px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:600;">${ic("plus",14,"#00D492")} Neu</div>
       </div>
       <div class="inv-card" style="padding:12px;">
         <div style="display:flex;justify-content:space-between;gap:8px;">
@@ -1019,9 +1051,10 @@ document.getElementById("mobileFramesGrid").innerHTML = `
     </div>
   </div>
 
+  <!-- M3: Pipeline Stepper + Snap-Scroll Column -->
   <div class="phone">
     <div class="phone-bar">
-      <div class="row" style="gap:6px;"><img src="${LOGO_SHELL}" alt="Kvest" style="height:18px;"/><span class="mono" style="color:var(--mint);">Pipeline &amp; Mail</span></div>
+      <div class="row" style="gap:6px;"><img src="${LOGO_SHELL}" alt="Kvest" style="height:18px;"/><span class="mono" style="color:var(--mint);">Pipeline</span></div>
       <div class="phone-burger">${ic("menu",18,"#062223")}</div>
     </div>
     <div class="phone-body">
@@ -1037,36 +1070,99 @@ document.getElementById("mobileFramesGrid").innerHTML = `
         </div>
         <div class="step-btn">${ic("chevron-right",18,"#062223")}</div>
       </div>
-      <div style="border-radius:6px;overflow:hidden;border:1px solid var(--border-moss);">
-        <div style="background:var(--surface-moss);padding:7px 10px;display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:12.5px;font-weight:600;">1-Row Icon Bar</span>
-          <div class="row" style="gap:5px;">
-            <span style="width:36px;height:36px;border-radius:6px;background:rgba(255,255,255,0.08);display:grid;place-items:center;">${ic("archive",16,"#fff")}</span>
-            <span style="width:36px;height:36px;border-radius:6px;background:rgba(255,255,255,0.08);display:grid;place-items:center;">${ic("alarm-clock",16,"#fff")}</span>
-            <span style="width:36px;height:36px;border-radius:6px;background:rgba(225,29,72,0.2);display:grid;place-items:center;">${ic("trash-2",16,"#FCA5A5")}</span>
-          </div>
-        </div>
-        <div class="sand-box" style="padding:10px;border:none;border-radius:0;font-size:12px;font-weight:600;">p-2.5 Edge-to-Edge Sand + Mic Composer</div>
+      <div class="inv-card" style="padding:11px;border-left-color:#A78BFA;">
+        <strong style="font-size:13.5px;">Adrien Galand</strong>
+        <span style="font-size:11.5px;color:var(--muted);">Quadrille Capital · Paris</span>
+        ${renderExt(3,1,13)}
+      </div>
+      <div class="inv-card" style="padding:11px;border-left-color:#34D399;">
+        <strong style="font-size:13.5px;">Alexander Chachava</strong>
+        <span style="font-size:11.5px;color:var(--muted);">Leta Capital · Grand Cayman</span>
+        ${renderExt(4,0,13)}
       </div>
     </div>
   </div>
 
+  <!-- M4: Aktivitäten Stream + Flow-Nodes + Composer Mobile -->
   <div class="phone">
     <div class="phone-bar">
-      <div class="row" style="gap:6px;"><img src="${LOGO_SHELL}" alt="Kvest" style="height:18px;"/><span class="mono" style="color:var(--mint);">100dvh Dialog</span></div>
+      <div class="row" style="gap:6px;"><img src="${LOGO_SHELL}" alt="Kvest" style="height:18px;"/><span class="mono" style="color:var(--mint);">Stream</span></div>
+      <div class="phone-burger">${ic("menu",18,"#062223")}</div>
+    </div>
+    <div class="phone-body">
+      <div style="display:flex;gap:4px;overflow-x:auto;padding:3px;border-radius:6px;background:#082B2C;border:1px solid var(--border);">
+        <span style="padding:5px 8px;border-radius:5px;background:var(--surface-moss);font-size:11px;font-weight:600;white-space:nowrap;">Stream</span>
+        <span style="padding:5px 8px;font-size:11px;color:var(--muted);white-space:nowrap;">Mails</span>
+        <span style="padding:5px 8px;font-size:11px;color:var(--muted);white-space:nowrap;">Aufgaben</span>
+        <span style="padding:5px 8px;font-size:11px;color:var(--muted);white-space:nowrap;">Termine</span>
+        <span style="padding:5px 8px;font-size:11px;color:var(--muted);white-space:nowrap;">Workout</span>
+      </div>
+      <div class="sand-box" style="padding:10px;display:flex;flex-direction:column;gap:4px;">
+        <div class="stream-card" style="padding:8px 10px;border-left-color:var(--mail);"><strong style="font-size:12px;">Re: Series A Deck</strong></div>
+        <div class="flow-v" style="padding:2px 0 2px 16px;"><div class="flow-stem"><span class="flow-node" style="background:var(--mail);"></span><span class="flow-bar-v" style="height:14px;"></span><span class="flow-node" style="background:var(--task);"></span></div></div>
+        <div class="stream-card" style="padding:8px 10px;border-left-color:var(--task);">
+          <strong style="font-size:12px;">Model v3 senden</strong>
+          <button class="hb rose icon">${ic("trash-2",12,"#BE123C")}</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <input class="sand-in" style="flex:1;height:38px;background:#fff;" value="Nachricht…" readonly/>
+        <button class="btn btn-cta" style="height:38px;padding:0 12px;">${ic("send",14,"#fff")}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- M5: Mails 1-Row Icon Bar + Mobile Calendar Mint Day Tile -->
+  <div class="phone">
+    <div class="phone-bar">
+      <div class="row" style="gap:6px;"><img src="${LOGO_SHELL}" alt="Kvest" style="height:18px;"/><span class="mono" style="color:var(--mint);">Mails &amp; Termine</span></div>
+      <div class="phone-burger">${ic("menu",18,"#062223")}</div>
+    </div>
+    <div class="phone-body">
+      <div style="border-radius:6px;overflow:hidden;border:1px solid var(--border-moss);">
+        <div style="background:var(--surface-moss);padding:7px 10px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;font-weight:600;">1-Row Icon Bar</span>
+          <div class="row" style="gap:4px;">
+            <span style="width:36px;height:36px;border-radius:6px;background:rgba(255,255,255,0.08);display:grid;place-items:center;">${ic("archive",15,"#fff")}</span>
+            <span style="width:36px;height:36px;border-radius:6px;background:rgba(255,255,255,0.08);display:grid;place-items:center;">${ic("alarm-clock",15,"#fff")}</span>
+            <span style="width:36px;height:36px;border-radius:6px;background:rgba(225,29,72,0.2);display:grid;place-items:center;">${ic("trash-2",15,"#FCA5A5")}</span>
+          </div>
+        </div>
+        <div class="sand-box" style="padding:10px;border:none;border-radius:0;display:flex;flex-direction:column;gap:6px;">
+          <div style="align-self:flex-end;border-radius:8px;border:1.5px solid #169488;background:#E8F2F0;padding:6px 9px;font-size:11.5px;">p-2.5 Edge-to-Edge Chat</div>
+          <div style="display:flex;align-items:center;gap:8px;padding-top:4px;border-top:1px solid rgba(0,26,27,0.08);">
+            <span style="display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--mint);color:#FFFFFF;font-weight:700;font-size:12px;">26</span>
+            <span style="font-size:12px;font-weight:600;">14:00 Partner Call</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M6: Mobile Full-Height Dialogs (100dvh) -->
+  <div class="phone">
+    <div class="phone-bar">
+      <div class="row" style="gap:6px;"><img src="${LOGO_SHELL}" alt="Kvest" style="height:18px;"/><span class="mono" style="color:var(--mint);">100dvh Dialogs</span></div>
       <div class="phone-burger">${ic("x",18,"#062223")}</div>
     </div>
     <div class="phone-body">
-      <div style="padding:10px;border-radius:8px;background:var(--surface-card);border:1px solid var(--border);display:flex;flex-direction:column;gap:8px;">
+      <div style="padding:10px;border-radius:8px;background:var(--surface-card);border:1px solid var(--border);display:flex;flex-direction:column;gap:7px;">
         <strong>Abdullah Alzabin</strong>
+        <div class="row" style="gap:6px;">${renderInt(4,13)} ${renderDiff(2,13)}</div>
         <div class="row" style="gap:6px;">
           <button class="btn btn-turq" style="height:36px;font-size:12px;">${ic("calendar",14,"#00D492")} Termin</button>
           <button class="btn btn-cta" style="height:36px;font-size:12px;">${ic("plus",14,"#fff")} Aufgabe</button>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;">
-          <span class="pill" style="height:22px;justify-content:center;border-color:#38BDF8;color:#38BDF8;background:#38BDF818;">SaaS</span>
-          <span class="pill" style="height:22px;justify-content:center;border-color:#A78BFA;color:#A78BFA;background:#A78BFA18;">Seed</span>
-          <span class="pill" style="height:22px;justify-content:center;border-color:#34D399;color:#34D399;background:#34D39918;">DACH</span>
+      </div>
+      <div class="modal-box" style="border-radius:8px;">
+        <div class="modal-head" style="padding:8px 10px;font-size:12px;"><span>Neue Aufgabe (Mobile)</span></div>
+        <div class="modal-body" style="padding:8px 10px;gap:6px;">
+          <div class="row" style="gap:4px;">
+            <span class="pill" style="height:22px;background:var(--surface-moss);color:#fff;border-color:var(--surface-moss);">+3T</span>
+            <span class="pill" style="height:22px;background:#fff;color:var(--sand-ink);border-color:#D8CEBC;">+7T</span>
+            <span class="pill" style="height:22px;background:#fff;color:var(--sand-ink);border-color:#D8CEBC;">+14T</span>
+          </div>
+          <span class="mono" style="color:var(--sand-ink-muted);">Team · Investoren · + Andere</span>
         </div>
       </div>
     </div>
