@@ -314,12 +314,12 @@ export function App() {
               2.4 Tagging Palette (28 Farben · 7×4 Grid)
             </h3>
             <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
-              {KVEST_TAGGING_COLORS.map((c) => (
-                <div key={c.hex} className="flex items-center gap-2 rounded-[6px] border border-white/10 bg-[#041D1E] p-1.5">
-                  <span className="h-6 w-6 shrink-0 rounded-[4px]" style={{ backgroundColor: c.hex }} />
+              {KVEST_TAGGING_COLORS.map((hex, idx) => (
+                <div key={hex} className="flex items-center gap-2 rounded-[6px] border border-white/10 bg-[#041D1E] p-1.5">
+                  <span className="h-6 w-6 shrink-0 rounded-[4px] border border-white/15" style={{ backgroundColor: hex }} />
                   <div className="min-w-0">
-                    <div className="truncate text-[11px] font-semibold text-white">{c.name}</div>
-                    <div className="font-mono text-[10px] text-[#93A8A2]">{c.hex}</div>
+                    <div className="truncate text-[11px] font-semibold text-white">#{idx + 1}</div>
+                    <div className="font-mono text-[10px] text-[#93A8A2]">{hex}</div>
                   </div>
                 </div>
               ))}
@@ -342,23 +342,23 @@ export function App() {
               <div className="space-y-2.5 divide-y divide-white/10">
                 <div className="flex items-baseline justify-between gap-4 pt-1">
                   <span className="text-[29px] font-bold leading-[1.15] tracking-tight text-white">H1 Page Title</span>
-                  <span className="font-mono text-xs text-[#93A8A2]">Inter 700 · {KVEST_TYPOGRAPHY.h1Size}</span>
+                  <span className="font-mono text-xs text-[#93A8A2]">Inter 700 · {KVEST_TYPOGRAPHY.scalePx.h1}px</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-4 pt-2.5">
                   <span className="text-[15px] font-semibold tracking-[0.01em] text-white">Moss Header / Table thead</span>
-                  <span className="font-mono text-xs text-[#93A8A2]">Inter 600 · {KVEST_TYPOGRAPHY.mossHeaderSize}</span>
+                  <span className="font-mono text-xs text-[#93A8A2]">Inter 600 · {KVEST_TYPOGRAPHY.scalePx.mossHeader}px</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-4 pt-2.5">
                   <span className="text-[15.5px] leading-[26px] text-[#EDE8E1]">Longform Reader (Background, Evaluation, Notes)</span>
-                  <span className="font-mono text-xs text-[#93A8A2]">Inter 400 · {KVEST_TYPOGRAPHY.longformSize} / {KVEST_TYPOGRAPHY.longformLineHeight}</span>
+                  <span className="font-mono text-xs text-[#93A8A2]">Inter 400 · {KVEST_TYPOGRAPHY.scalePx.longform}px / 26px</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-4 pt-2.5">
                   <span className="text-[15px] text-[#B8C0C6]">Body / Organisation / Standard Copy</span>
-                  <span className="font-mono text-xs text-[#93A8A2]">Inter 400 · {KVEST_TYPOGRAPHY.bodySize}</span>
+                  <span className="font-mono text-xs text-[#93A8A2]">Inter 400 · {KVEST_TYPOGRAPHY.scalePx.body}px</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-4 pt-2.5">
                   <span className="text-xs font-bold uppercase tracking-[0.12em] text-[#00D492]">EYEBROW &amp; SECTION LABEL</span>
-                  <span className="font-mono text-xs text-[#93A8A2]">Geist 600 · 12px–14px</span>
+                  <span className="font-mono text-xs text-[#93A8A2]">Geist 600 · 12px–{KVEST_TYPOGRAPHY.scalePx.label}px</span>
                 </div>
               </div>
             </div>
