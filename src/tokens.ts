@@ -122,7 +122,7 @@ export const KVEST_TYPOGRAPHY = {
 
 export const KVEST_LAYOUT = {
   headerHeightPx: 52,
-  controlHeightPx: 40,
+  controlHeightPx: 36,
   pillHeightPx: 26,
   colorTagBorderPx: 4,
   flowConnectorPx: 2.5,

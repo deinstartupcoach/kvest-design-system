@@ -507,29 +507,29 @@ export function App() {
                   <KvestActionButton variant="danger" icon={<Trash2 className="h-4 w-4" />} label="Danger" />
                   <button
                     type="button"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-[6px] bg-orange-400/80 text-white hover:bg-orange-500/90"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-[6px] bg-orange-400/80 text-white hover:bg-orange-500/90"
                     title="Magic (AI)"
                   >
-                    <Sparkles className="h-4 w-4" />
+                    <Sparkles className="h-3.5 w-3.5" />
                   </button>
                 </>
               }
               right={
                 <>
-                  <div className="inline-flex h-10 items-center rounded-[6px] border border-white/10 p-0.5">
+                  <div className="inline-flex h-9 items-center rounded-[6px] border border-white/10 p-0.5">
                     <button
                       type="button"
                       onClick={() => setViewMode("table")}
-                      className={`inline-flex h-[34px] w-[34px] items-center justify-center rounded-[5px] ${viewMode === "table" ? "bg-[#00D492] text-[#001A1B]" : "text-[#93A8A2]"}`}
+                      className={`inline-flex h-[30px] w-[30px] items-center justify-center rounded-[5px] ${viewMode === "table" ? "bg-[#00D492] text-[#001A1B]" : "text-[#93A8A2]"}`}
                     >
-                      <List className="h-4 w-4" />
+                      <List className="h-3.5 w-3.5" />
                     </button>
                     <button
                       type="button"
                       onClick={() => setViewMode("cards")}
-                      className={`inline-flex h-[34px] w-[34px] items-center justify-center rounded-[5px] ${viewMode === "cards" ? "bg-[#00D492] text-[#001A1B]" : "text-[#93A8A2]"}`}
+                      className={`inline-flex h-[30px] w-[30px] items-center justify-center rounded-[5px] ${viewMode === "cards" ? "bg-[#00D492] text-[#001A1B]" : "text-[#93A8A2]"}`}
                     >
-                      <LayoutGrid className="h-4 w-4" />
+                      <LayoutGrid className="h-3.5 w-3.5" />
                     </button>
                   </div>
                   <KvestSortButton state={sortMail} onClick={() => setSortMail(cycle)} icon={<Mail className="h-4 w-4" />} title="Sort 1st Click (desc Mint)" />

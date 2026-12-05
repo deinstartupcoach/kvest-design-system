@@ -35,8 +35,8 @@ export function KvestActionButton({
       title={props.title ?? label}
       aria-label={props["aria-label"] ?? label}
       className={cn(
-        "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[6px] text-[14px] font-semibold shadow-none transition-colors disabled:pointer-events-none disabled:opacity-45",
-        iconOnlyOnMobile ? "h-10 w-10 px-0 sm:h-10 sm:w-auto sm:px-3" : "h-10 px-3",
+        "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[6px] text-xs font-semibold shadow-none transition-colors disabled:pointer-events-none disabled:opacity-45",
+        iconOnlyOnMobile ? "h-10 w-10 px-0 sm:h-9 sm:w-auto sm:px-3" : "h-9 px-3",
         ACTION_VARIANT_CLASS[variant],
         className,
       )}
@@ -105,7 +105,7 @@ export function KvestSortButton({
       aria-pressed={state !== "inactive"}
       data-state={state}
       className={cn(
-        "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] border transition-all",
+        "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border transition-all",
         state === "desc"
           ? "border-[#00D492] bg-[#00D492] text-[#001A1B] shadow-[0_0_10px_rgba(0,212,146,0.28)]"
           : state === "asc"
@@ -137,7 +137,7 @@ export function KvestRandomButton({
       aria-label="Zufällige Anordnung"
       className={cn(
         "flex shrink-0 items-center justify-center rounded-[6px] border transition-all focus-visible:outline-none",
-        size === "mobile" ? "h-11 w-11 min-h-[44px] min-w-[44px]" : "h-10 w-10",
+        size === "mobile" ? "h-11 w-11 min-h-[44px] min-w-[44px]" : "h-9 w-9",
         active
           ? "border-[#00D492] bg-[#00D492] text-[#001A1B] shadow-[0_0_12px_rgba(0,212,146,0.35)]"
           : "border-white/10 bg-[#0D3435] text-[#93A8A2] hover:border-white/25 hover:text-white",
@@ -145,7 +145,7 @@ export function KvestRandomButton({
       )}
       {...props}
     >
-      <Dices className={size === "mobile" ? "h-5 w-5" : "h-[18px] w-[18px]"} />
+      <Dices className={size === "mobile" ? "h-5 w-5" : "h-4 w-4"} />
     </button>
   );
 }
@@ -164,7 +164,7 @@ export function KvestClearFiltersButton({
       title="Alle Filter löschen"
       aria-label="Alle Filter löschen"
       className={cn(
-        "flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] border transition-all focus-visible:outline-none disabled:pointer-events-none",
+        "flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border transition-all focus-visible:outline-none disabled:pointer-events-none",
         active
           ? "border-[#D66313] bg-[#D66313] text-white hover:bg-[#BB540F]"
           : "border-[#00BA83]/28 bg-[#0F3530] text-[#5E9487]",
@@ -172,7 +172,7 @@ export function KvestClearFiltersButton({
       )}
       {...props}
     >
-      <BrushCleaning className="h-4 w-4" />
+      <BrushCleaning className="h-3.5 w-3.5" />
     </button>
   );
 }

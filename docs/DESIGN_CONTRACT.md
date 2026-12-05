@@ -94,7 +94,7 @@
 | Constant | Value |
 |---|---|
 | Top Header (`AppShell`) | `52px` (`sticky top-0`) |
-| Control Height (Desktop) | `40px` (`h-10`) |
+| Control Height (Desktop) | `36px` (`h-9`) |
 | Role / Stage Pill Height | `26px` (`h-[26px]`) |
 | Color-Tagging Left Border | `4px` (`border-l-4`) |
 | Stream Flow-Connector Line | `2.5px` (`rgba(21,58,47,0.45)`) |
