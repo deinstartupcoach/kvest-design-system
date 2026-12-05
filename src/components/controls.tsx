@@ -35,7 +35,7 @@ export function KvestActionButton({
       title={props.title ?? label}
       aria-label={props["aria-label"] ?? label}
       className={cn(
-        "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[6px] text-xs font-semibold shadow-none transition-colors disabled:pointer-events-none disabled:opacity-45",
+        "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[6px] text-sm font-semibold shadow-none transition-colors disabled:pointer-events-none disabled:opacity-45",
         iconOnlyOnMobile ? "h-10 w-10 px-0 sm:h-9 sm:w-auto sm:px-3" : "h-9 px-3",
         ACTION_VARIANT_CLASS[variant],
         className,

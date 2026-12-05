@@ -21,10 +21,10 @@ export function KvestPageHeading({
     <div className={cn("mt-0 mb-5 flex flex-wrap items-end justify-between gap-3", className)}>
       <div>
         {eyebrow ? (
-          <p className="mb-1 text-xs font-bold uppercase tracking-[0.12em] text-[#00D492]">{eyebrow}</p>
+          <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#00D492]">{eyebrow}</p>
         ) : null}
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="font-['Inter',sans-serif] text-[29px] font-bold leading-[1.15] tracking-tight text-white">
+          <h1 className="font-['Inter',sans-serif] text-2xl font-bold leading-[1.2] tracking-tight text-white">
             {title}
           </h1>
           {summary ? <span className="text-xs font-medium text-[#93A8A2]">{summary}</span> : null}
@@ -52,7 +52,7 @@ export function KvestMossHeader({
   return (
     <div
       className={cn(
-        "flex min-h-[46px] flex-wrap items-center justify-between gap-2 border-b border-[#1E5450] bg-[#153A2F] px-3.5 py-2 font-['Inter',sans-serif] text-[15px] font-semibold tracking-[0.01em] text-white",
+        "flex h-12 shrink-0 items-center justify-between gap-2 border-b border-[#1E5450] bg-[#153A2F] px-3.5 font-['Inter',sans-serif] text-sm font-semibold text-white",
         className,
       )}
     >
@@ -86,7 +86,7 @@ export function KvestSandShell({
   return (
     <section
       className={cn(
-        "overflow-hidden rounded-[6px] border border-[#1E5450] bg-[#EDE8E1] text-[#231F1D]",
+        "overflow-clip rounded-[6px] border border-[#1E5450] bg-[#EDE8E1] text-[#231F1D]",
         className,
       )}
     >
