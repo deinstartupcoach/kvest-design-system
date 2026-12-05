@@ -6,6 +6,7 @@ import path from "path";
 
 export default defineConfig(({ command }) => ({
   root: path.resolve(import.meta.dirname, "playground"),
+  publicDir: path.resolve(import.meta.dirname, "assets"),
   resolve: {
     alias: {
       "@kvest/design-system": path.resolve(import.meta.dirname, "src/index.ts"),
